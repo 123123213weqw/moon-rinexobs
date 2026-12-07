@@ -60,6 +60,15 @@ fn project_header(
       tag != "# OF SATELLITES" &&
       tag != "TIME OF FIRST OBS" &&
       tag != "TIME OF LAST OBS" {
+      if tag == "END OF HEADER" {
+        for system, codes in selected {
+          if !emitted.contains(system) {
+            for record in schema_lines(system, codes) {
+              result.push(record)
+            }
+          }
+        }
+      }
       result.push(line)
     }
   }
@@ -113,6 +122,17 @@ pub fn ObservationFile::select(
     }
   }
   let initial = chosen_schema(self.schemas, systems, codes)
+  let mut future = self.schemas
+  for epoch in self.epochs {
+    if epoch.flag == 4 {
+      future = schemas_from(epoch.records, future)
+      for system, schema in chosen_schema(future, systems, codes) {
+        if !initial.contains(system) {
+          initial[system] = schema.copy()
+        }
+      }
+    }
+  }
   if initial.is_empty() {
     raise Invalid("selection has no observation schema")
   }

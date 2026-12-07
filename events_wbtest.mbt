@@ -23,6 +23,32 @@ test "header events change the subsequent constellation schema" {
   assert_eq(rows[1].half_cycle, 1)
   let reimported = parse(document.select(codes=["C1C"]).write())
   assert_eq(reimported.epochs[2].satellites[0].codes, ["C1C"])
+  let introduced = parse(document.select(codes=["L1C"]).write())
+  assert_eq(introduced.schemas["E"], ["L1C"])
+  assert_true(introduced.epochs[0].satellites.is_empty())
+  assert_eq(introduced.epochs[2].satellites[0].codes, ["L1C"])
+  let value = introduced.epochs[2].satellites[0].observations[0]
+  assert_eq(value.value, Some(15.0))
+  assert_eq(value.lli, Some(3))
+  assert_eq(value.ssi, Some(7))
+  let new_constellation = raw
+    .replace(
+      old=header_line("E    1 C1C", "SYS / # / OBS TYPES"),
+      new=header_line("G    1 C1C", "SYS / # / OBS TYPES"),
+    )
+    .replace(
+      old="E11" + padded("        10.000", 16),
+      new="G01" + padded("        10.000", 16),
+    )
+  let only_later = parse(
+    parse(new_constellation).select(systems=["E"], codes=["L1C"]).write(),
+  )
+  assert_eq(only_later.schemas["E"], ["L1C"])
+  assert_true(only_later.epochs[0].satellites.is_empty())
+  assert_eq(
+    only_later.epochs[2].satellites[0].observations[0].value,
+    Some(15.0),
+  )
 }
 
 ///|
