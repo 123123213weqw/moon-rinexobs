@@ -12,9 +12,15 @@ test "reject invalid date and precision" {
   try {
     ignore(parse_time("2019 02 29 00 00 00.0"))
     fail("bad date accepted")
-  } catch { Invalid(_) => (); error => raise error }
+  } catch {
+    Invalid(_) => ()
+    error => raise error
+  }
   try {
     ignore(parse_time("2020 01 01 00 00 00.00000001"))
     fail("inexact epoch accepted")
-  } catch { Invalid(_) => (); error => raise error }
+  } catch {
+    Invalid(_) => ()
+    error => raise error
+  }
 }

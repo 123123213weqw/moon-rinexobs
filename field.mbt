@@ -1,19 +1,34 @@
 ///|
-fn indicator(field : String, offset : Int, maximum : Int) -> Int? raise RinexError {
+fn indicator(
+  field : String,
+  offset : Int32,
+  maximum : Int32,
+) -> Int32? raise RinexError {
   let text = cut(field, offset, 1)
-  if text.is_empty() || text == " " { return None }
+  if text.is_empty() || text == " " {
+    return None
+  }
   let value = integer(text)
-  if value < 0 || value > maximum { raise Invalid("invalid observation indicator") }
+  if value < 0 || value > maximum {
+    raise Invalid("invalid observation indicator")
+  }
   Some(value)
 }
 
-///| Read a physical, uncorrected observation value and retain its two indicators.
+///|
+/// Read a physical, uncorrected observation value and retain its two indicators.
 pub fn parse_observation(field : String) -> Observation raise RinexError {
-  if field.length() > 16 { raise Invalid("observation field exceeds sixteen columns") }
+  if field.length() > 16 {
+    raise Invalid("observation field exceeds sixteen columns")
+  }
   let raw = padded(field, 16)
   let number = cut(raw, 0, 14).trim().to_owned()
   {
-    value: if number.is_empty() { None } else { Some(decimal(number)) },
+    value: if number.is_empty() {
+      None
+    } else {
+      Some(decimal(number))
+    },
     lli: indicator(raw, 14, 7),
     ssi: indicator(raw, 15, 9),
     raw,

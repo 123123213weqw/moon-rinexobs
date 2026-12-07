@@ -1,7 +1,9 @@
 ///|
 fn small_file() -> String {
   [
-    header_line("     3.04           OBSERVATION DATA    M", "RINEX VERSION / TYPE"),
+    header_line(
+      "     3.04           OBSERVATION DATA    M", "RINEX VERSION / TYPE",
+    ),
     header_line("G    2 C1C L1C", "SYS / # / OBS TYPES"),
     header_line("source metadata retained", "UNFAMILIAR LABEL"),
     header_line("", "END OF HEADER"),
@@ -11,7 +13,8 @@ fn small_file() -> String {
     header_line("new antenna note", "COMMENT"),
     "> 2020 01 02 03 04 07.0000000  6  1",
     "G01" + padded("             1", 16) + spaces(16),
-  ].join("\n") + "\n"
+  ].join("\n") +
+  "\n"
 }
 
 ///|

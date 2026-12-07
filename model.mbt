@@ -3,22 +3,24 @@ pub(all) suberror RinexError {
   Invalid(String)
 }
 
-///| Calendar fields retain 100-nanosecond precision and the source time system.
+///|
+/// Calendar fields retain 100-nanosecond precision and the source time system.
 pub struct EpochTime {
-  year : Int
-  month : Int
-  day : Int
-  hour : Int
-  minute : Int
-  second_ticks : Int
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second_ticks : Int32
   priv text : String
 }
 
-///| A field retains the exact source spelling, including blanks and indicators.
+///|
+/// A field retains the exact source spelling, including blanks and indicators.
 pub struct Observation {
   value : Double?
-  lli : Int?
-  ssi : Int?
+  lli : Int32?
+  ssi : Int32?
   priv raw : String
 }
 
@@ -29,10 +31,11 @@ pub struct Satellite {
   observations : Array[Observation]
 }
 
-///| Flags 2–5 contain special records. Flag 6 contains cycle-slip records.
+///|
+/// Flags 2–5 contain special records. Flag 6 contains cycle-slip records.
 pub struct Epoch {
   time : EpochTime?
-  flag : Int
+  flag : Int32
   clock_offset : Double?
   satellites : Array[Satellite]
   records : Array[String]
@@ -48,7 +51,7 @@ pub struct ObservationFile {
 }
 
 ///|
-fn cut(line : String, start : Int, count : Int) -> String {
+fn cut(line : String, start : Int32, count : Int32) -> String {
   if start >= line.length() {
     ""
   } else {
@@ -58,7 +61,7 @@ fn cut(line : String, start : Int, count : Int) -> String {
 }
 
 ///|
-fn spaces(count : Int) -> String {
+fn spaces(count : Int32) -> String {
   let result = StringBuilder()
   for _ in 0..<count {
     result.write_string(" ")
@@ -67,13 +70,15 @@ fn spaces(count : Int) -> String {
 }
 
 ///|
-fn padded(line : String, width : Int) -> String {
+fn padded(line : String, width : Int32) -> String {
   line + spaces(@cmp.maximum(0, width - line.length()))
 }
 
 ///|
-fn integer(text : String) -> Int raise RinexError {
-  @string.parse_int(text.trim()) catch { _ => raise Invalid("invalid integer " + text) }
+fn integer(text : String) -> Int32 raise RinexError {
+  @string.parse_int(text.trim()) catch {
+    _ => raise Invalid("invalid integer " + text)
+  }
 }
 
 ///|
