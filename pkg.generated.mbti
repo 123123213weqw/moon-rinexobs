@@ -1,0 +1,76 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "123123213weqw/moon_rinexobs"
+
+// Values
+pub fn parse(String) -> ObservationFile raise RinexError
+
+pub fn parse_observation(String) -> Observation raise RinexError
+
+pub fn parse_time(String) -> EpochTime raise RinexError
+
+// Errors
+pub(all) suberror RinexError {
+  Invalid(String)
+}
+
+// Types and methods
+pub struct Availability {
+  satellite : String
+  code : String
+  opportunities : Int
+  present : Int
+  missing : Int
+  loss_of_lock : Int
+  half_cycle : Int
+}
+
+pub struct Epoch {
+  time : EpochTime?
+  flag : Int
+  clock_offset : Double?
+  satellites : Array[Satellite]
+  records : Array[String]
+  // private fields
+}
+
+pub struct EpochTime {
+  year : Int
+  month : Int
+  day : Int
+  hour : Int
+  minute : Int
+  second_ticks : Int
+  // private fields
+}
+pub fn EpochTime::compare(Self, Self) -> Int
+pub fn EpochTime::spelling(Self) -> String
+
+pub struct Observation {
+  value : Double?
+  lli : Int?
+  ssi : Int?
+  // private fields
+}
+pub fn Observation::spelling(Self) -> String
+
+pub struct ObservationFile {
+  version : String
+  header : Array[String]
+  schemas : Map[String, Array[String]]
+  epochs : Array[Epoch]
+}
+pub fn ObservationFile::availability(Self) -> Array[Availability]
+pub fn ObservationFile::data_json(Self) -> Json
+pub fn ObservationFile::report_json(Self) -> Json
+pub fn ObservationFile::select(Self, start? : EpochTime, end? : EpochTime, systems? : Array[String], codes? : Array[String]) -> Self raise RinexError
+pub fn ObservationFile::write(Self) -> String raise RinexError
+
+pub struct Satellite {
+  id : String
+  codes : Array[String]
+  observations : Array[Observation]
+}
+
+// Type aliases
+
+// Traits
