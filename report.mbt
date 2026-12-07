@@ -59,7 +59,7 @@ pub fn ObservationFile::report_json(self : ObservationFile) -> Json {
     })),
     "events": Json(events.map(fn(epoch) {
       Json::object({
-        "time": Json(epoch.time.map(fn(t) { t.spelling() })),
+        "time": match epoch.time { Some(t) => Json(t.spelling()); None => Json::null() },
         "flag": Json(epoch.flag), "special_records": Json(epoch.records.length()),
         "cycle_slip_satellites": Json(epoch.satellites.length()),
       })
@@ -71,15 +71,18 @@ pub fn ObservationFile::report_json(self : ObservationFile) -> Json {
 pub fn ObservationFile::data_json(self : ObservationFile) -> Json {
   Json(self.epochs.map(fn(epoch) {
     Json::object({
-      "time": Json(epoch.time.map(fn(t) { t.spelling() })), "flag": Json(epoch.flag),
-      "clock_offset": Json(epoch.clock_offset),
+      "time": match epoch.time { Some(t) => Json(t.spelling()); None => Json::null() }, "flag": Json(epoch.flag),
+      "clock_offset": match epoch.clock_offset { Some(value) => Json(value); None => Json::null() },
       "satellites": Json(epoch.satellites.map(fn(satellite) {
         Json::object({
           "id": Json(satellite.id),
           "observations": Json(satellite.codes.mapi(fn(index, code) {
             let value = satellite.observations[index]
             Json::object({
-              "code": Json(code), "value": Json(value.value), "lli": Json(value.lli), "ssi": Json(value.ssi),
+              "code": Json(code),
+              "value": match value.value { Some(value) => Json(value); None => Json::null() },
+              "lli": match value.lli { Some(value) => Json(value); None => Json::null() },
+              "ssi": match value.ssi { Some(value) => Json(value); None => Json::null() },
             })
           })),
         })
