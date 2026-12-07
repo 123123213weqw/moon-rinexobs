@@ -55,6 +55,20 @@ fn project_header(
   result
 }
 
+///|
+fn observation_time_header(time : EpochTime, system : String, tag : String) -> String {
+  let body = StringBuilder()
+  for part in [time.year, time.month, time.day, time.hour, time.minute] {
+    let value = part.to_string()
+    body.write_string(spaces(6 - value.length()) + value)
+  }
+  let fraction = (time.second_ticks % 10000000).to_string()
+  let seconds = (time.second_ticks / 10000000).to_string() + "." +
+    "0000000"[0:7 - fraction.length()].to_owned() + fraction
+  body.write_string(spaces(13 - seconds.length()) + seconds + spaces(5) + system)
+  header_line(body.to_string(), tag)
+}
+
 ///| Select observations in [start, end), optional constellation and code sets.
 ///| Special events remain in order so receiver/site/header changes retain context.
 pub fn ObservationFile::select(
@@ -109,7 +123,31 @@ pub fn ObservationFile::select(
     }
     epochs.push({ ..epoch, satellites })
   }
-  let header = project_header(self.header, initial)
+  let projected = project_header(self.header, initial)
+  let mut first : EpochTime? = None
+  let mut last : EpochTime? = None
+  for epoch in epochs {
+    if epoch.flag > 1 || epoch.satellites.is_empty() { continue }
+    if epoch.time is Some(time) {
+      if first is None || (first is Some(prior) && time.compare(prior) < 0) { first = Some(time) }
+      if last is None || (last is Some(prior) && time.compare(prior) > 0) { last = Some(time) }
+    }
+  }
+  guard first is Some(first) && last is Some(last) else {
+    raise Invalid("selection has no observation records")
+  }
+  let mut system = ""
+  for line in self.header {
+    if label(line) == "TIME OF FIRST OBS" { system = cut(line, 48, 3) }
+  }
+  let header : Array[String] = []
+  for line in projected {
+    if label(line) == "END OF HEADER" {
+      header.push(observation_time_header(first, system, "TIME OF FIRST OBS"))
+      header.push(observation_time_header(last, system, "TIME OF LAST OBS"))
+    }
+    header.push(line)
+  }
   let document = { ..self, header, schemas: initial, epochs }
   parse(document.write())
 }
