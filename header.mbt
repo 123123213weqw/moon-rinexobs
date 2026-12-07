@@ -1,6 +1,6 @@
 ///|
 fn label(line : String) -> String {
-  cut(line, 60, 20).trim().to_string()
+  cut(line, 60, 20).trim().to_owned()
 }
 
 ///|
@@ -38,7 +38,7 @@ fn schemas_from(
     while codes.length() < count {
       for index in 0..<13 {
         if codes.length() == count { break }
-        let code = cut(current, 7 + index * 4, 3).trim().to_string()
+        let code = cut(current, 7 + index * 4, 3).trim().to_owned()
         if !valid_code(code) || codes.contains(code) {
           raise Invalid("invalid or repeated observation code")
         }

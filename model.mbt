@@ -53,13 +53,13 @@ fn cut(line : String, start : Int, count : Int) -> String {
     ""
   } else {
     let end = @cmp.minimum(start + count, line.length())
-    line[start:end].to_string()
+    line[start:end].to_owned()
   }
 }
 
 ///|
 fn spaces(count : Int) -> String {
-  let result = StringBuilder::new()
+  let result = StringBuilder()
   for _ in 0..<count {
     result.write_string(" ")
   }
@@ -78,7 +78,7 @@ fn integer(text : String) -> Int raise RinexError {
 
 ///|
 fn decimal(text : String) -> Double raise RinexError {
-  let text = text.replace("D", "E").replace("d", "e")
+  let text = text.replace(old="D", new="E").replace(old="d", new="e")
   let number = @string.parse_double(text.trim()) catch {
     _ => raise Invalid("invalid numeric field " + text)
   }

@@ -1,7 +1,7 @@
 ///|
 fn words(text : String) -> Array[String] {
   text.split(" ").filter(fn(part) { !part.is_empty() }).map(fn(part) {
-    part.to_string()
+    part.to_owned()
   }).collect()
 }
 
@@ -18,7 +18,7 @@ pub fn parse_time(text : String) -> EpochTime raise RinexError {
   let minute = integer(fields[4])
   let second = fields[5]
   let decimal_parts : Array[String] = second.split(".").map(fn(p) {
-    p.to_string()
+    p.to_owned()
   }).collect()
   if decimal_parts.length() > 2 || decimal_parts.is_empty() {
     raise Invalid("invalid epoch second")
@@ -31,7 +31,7 @@ pub fn parse_time(text : String) -> EpochTime raise RinexError {
   let ticks = if fraction.is_empty() {
     0
   } else {
-    integer(fraction + "0000000"[0:7 - fraction.length()].to_string())
+    integer(fraction + "0000000"[0:7 - fraction.length()].to_owned())
   }
   if year < 1 || year > 9999 || month < 1 || month > 12 ||
     hour < 0 || hour > 23 || minute < 0 || minute > 59 || whole < 0 || whole > 60 {
