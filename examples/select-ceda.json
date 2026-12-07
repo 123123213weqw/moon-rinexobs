@@ -1,0 +1,8 @@
+{
+  "input": "ceda-64epochs.obs",
+  "output": "../_build/ceda-gps.obs",
+  "start": "2018 07 29 00 00 15.0000000",
+  "end": "2018 07 29 00 08 15.0000000",
+  "systems": ["E"],
+  "codes": ["C1C", "L1C", "C5Q", "L5Q"]
+}

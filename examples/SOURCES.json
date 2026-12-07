@@ -1,0 +1,20 @@
+[
+  {
+    "file": "gage-3.01.obs",
+    "url": "https://raw.githubusercontent.com/geospace-code/georinex/8d1210a0f1ada71ff7b8d0484cfaf22ff154a38e/src/georinex/tests/data/obs3.01gage.10o",
+    "revision": "8d1210a0f1ada71ff7b8d0484cfaf22ff154a38e",
+    "download_sha256": "b3fe193593ee0584bdea9faf2b0c8406d181779fcaa39646b5684c9e2be31377",
+    "sha256": "b3fe193593ee0584bdea9faf2b0c8406d181779fcaa39646b5684c9e2be31377",
+    "transformation": "verbatim file",
+    "license": "MIT, GeoRinex distribution"
+  },
+  {
+    "file": "ceda-64epochs.obs",
+    "url": "https://raw.githubusercontent.com/geospace-code/georinex/8d1210a0f1ada71ff7b8d0484cfaf22ff154a38e/src/georinex/tests/data/CEDA00USA_R_20182100000_23H_15S_MO.rnx.gz",
+    "revision": "8d1210a0f1ada71ff7b8d0484cfaf22ff154a38e",
+    "download_sha256": "781d445832492015533e3b7aaac435568d80da26f38b3528fb1a07f2a451556b",
+    "sha256": "f2e883743fc2b50bca1d31b2da6bc54bf40d17ac546a7bcb41d0e2998dc5d732",
+    "transformation": "original header and first 64 complete epochs, unchanged fields",
+    "license": "MIT, GeoRinex distribution"
+  }
+]
